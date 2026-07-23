@@ -1,0 +1,64 @@
+// ==========================================================================
+// Lorem Ipsum — design tokens
+// A heritage boutique hotel palette: night indigo, brass, ivory, terracotta.
+// These override Bootstrap's defaults *before* bootstrap/scss/bootstrap is
+// imported in globals.scss, so every Bootstrap component inherits the theme.
+// ==========================================================================
+
+$indigo-night:   #1F2A3D; // primary — deep dusk indigo (walls at night)
+$brass:          #B78A3B; // secondary/accent — hammered brass fittings
+$ivory:          #F6F1E7; // light background — lime-washed haveli walls
+$terracotta:     #A5573A; // accent — sun-baked terracotta jaali screens
+$deep-green:     #2E4034; // supporting — courtyard neem & mango leaves
+$charcoal:       #2B2723; // body text
+$white:       #ffffff; // body text
+
+// Bootstrap theme colors
+$primary:       $indigo-night;
+$secondary:     $brass;
+$success:       $deep-green;
+$danger:        $terracotta;
+$light:         $ivory;
+$dark:          $charcoal;
+
+$body-color:      $charcoal;
+$body-bg:         $ivory;
+$link-color:      $terracotta;
+$link-hover-color: darken($terracotta, 10%);
+
+// Typography
+$font-family-display: "Cormorant Garamond", "Georgia", serif;
+$font-family-sans-serif: "Jost", "Segoe UI", sans-serif;
+$font-family-base: $font-family-sans-serif;
+
+$font-size-base: 1rem;
+$headings-font-family: $font-family-display;
+$headings-font-weight: 600;
+$headings-color: $indigo-night;
+$headings-letter-spacing: 0.01em;
+
+// Shape
+$border-radius: 0.15rem;
+$border-radius-sm: 0.1rem;
+$border-radius-lg: 0.2rem;
+
+// Buttons
+$btn-border-radius: 0;
+$btn-border-radius-lg: 0;
+$btn-font-weight: 500;
+$btn-padding-y: 0.7rem;
+$btn-padding-x: 1.8rem;
+
+// Navbar
+$navbar-light-color: $ivory;
+$navbar-light-hover-color: $brass;
+$navbar-light-active-color: $brass;
+
+// Container widths — slightly narrower for a more editorial feel
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1240px
+);

@@ -1,0 +1,333 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap");
+
+@import "variables";
+@import "../node_modules/bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// ==========================================================================
+// Signature motif: the jaali (carved lattice) pattern, used as a thin
+// repeating band to mark section transitions — a nod to the carved stone
+// lattice screens found in the haveli's real windows and courtyards.
+// ==========================================================================
+.jaali-band {
+  height: 22px;
+  width: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='none' stroke='%23B78A3B' stroke-width='1'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22 Z'/%3E%3Cpath d='M22 11 L33 0 L44 11 L33 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.55;
+}
+
+.jaali-band--light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='none' stroke='%23F6F1E7' stroke-width='1'%3E%3Cpath d='M0 11 L11 0 L22 11 L11 22 Z'/%3E%3Cpath d='M22 11 L33 0 L44 11 L33 22 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.jaali-watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44' viewBox='0 0 88 44'%3E%3Cg fill='none' stroke='%23F6F1E7' stroke-width='1'%3E%3Cpath d='M0 22 L22 0 L44 22 L22 44 Z'/%3E%3Cpath d='M44 22 L66 0 L88 22 L66 44 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+// ==========================================================================
+// Layout helpers
+// ==========================================================================
+body {
+  overflow-x: hidden;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: $font-family-sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: $brass;
+  margin-bottom: 0.75rem;
+}
+
+.section {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+.section--tight {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.bg-ivory {
+  background-color: $ivory;
+}
+
+.bg-indigo {
+  background-color: $indigo-night;
+  color: $ivory;
+}
+
+.bg-indigo .eyebrow {
+  color: $brass;
+}
+
+.text-brass {
+  color: $brass;
+}
+
+// ==========================================================================
+// Navbar
+// ==========================================================================
+.site-navbar {
+  background-color: rgba($indigo-night, 0.97);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-navbar .navbar-brand {
+  font-family: $font-family-display;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: $ivory;
+  letter-spacing: 0.02em;
+}
+
+.site-navbar .navbar-brand span {
+  color: $brass;
+}
+
+.site-navbar .nav-link {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-left: 1.1rem;
+  padding-top: 0.5rem;
+}
+
+// ==========================================================================
+// Hero
+// ==========================================================================
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  color: $ivory;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba($indigo-night, 0.72) 0%,
+      rgba($indigo-night, 0.45) 45%,
+      rgba($indigo-night, 0.85) 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-frame {
+  border: 1px solid rgba($brass, 0.6);
+  padding: 3rem 2.5rem;
+}
+
+.hero-frame::before,
+.hero-frame::after {
+  content: "";
+}
+
+.page-hero {
+  position: relative;
+  min-height: 46vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  color: $white;
+
+  h1 {
+    color: $white;
+  }
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba($indigo-night, 0.72);
+}
+
+.page-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+// ==========================================================================
+// Cards & components
+// ==========================================================================
+.card-hotel {
+  border: none;
+  background-color: #fff;
+  box-shadow: 0 10px 30px rgba($indigo-night, 0.08);
+}
+
+.card-hotel .card-img-top {
+  height: 240px;
+  object-fit: cover;
+}
+
+.card-hotel .card-body {
+  padding: 1.75rem;
+}
+
+.card-hotel .card-title {
+  font-size: 1.35rem;
+}
+
+.rate-badge {
+  font-family: $font-family-sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $brass;
+}
+
+.timeline {
+  border-left: 1px solid rgba($brass, 0.5);
+  padding-left: 2rem;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.42rem;
+  top: 0.35rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: $brass;
+}
+
+.timeline-year {
+  font-family: $font-family-display;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $indigo-night;
+}
+
+.btn-brass {
+  background-color: $brass;
+  border-color: $brass;
+  color: $indigo-night;
+  font-weight: 600;
+}
+
+.btn-brass:hover {
+  background-color: darken($brass, 8%);
+  border-color: darken($brass, 8%);
+  color: $indigo-night;
+}
+
+.btn-outline-ivory {
+  border: 1px solid $ivory;
+  color: $ivory;
+  background: transparent;
+}
+
+.btn-outline-ivory:hover {
+  background-color: $ivory;
+  color: $indigo-night;
+}
+
+// ==========================================================================
+// Footer
+// ==========================================================================
+.site-footer {
+  background-color: $indigo-night;
+  color: rgba($ivory, 0.85);
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.site-footer h5 {
+  color: $ivory;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.site-footer a {
+  color: rgba($ivory, 0.75);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: $brass;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba($ivory, 0.35);
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  color: $ivory;
+}
+
+.social-icon:hover {
+  border-color: $brass;
+  color: $brass;
+}
+
+// ==========================================================================
+// Contact page
+// ==========================================================================
+.contact-card {
+  background-color: #fff;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba($indigo-night, 0.08);
+  height: 100%;
+}
+
+.form-control-hotel {
+  border-radius: 0;
+  border-color: rgba($indigo-night, 0.2);
+  padding: 0.75rem 1rem;
+}
+
+.form-control-hotel:focus {
+  border-color: $brass;
+  box-shadow: 0 0 0 0.2rem rgba($brass, 0.2);
+}
+
+.map-placeholder {
+  height: 100%;
+  min-height: 320px;
+  background-color: $indigo-night;
+  color: rgba($ivory, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
